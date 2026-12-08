@@ -17,7 +17,6 @@ const buildAutoIcon = (folder: MapIconFolder, filename: string, preset: { id: st
   const meta = findMapIconMeta(folder, filename)
   // Determine shrink amount: neutral camps shrink by 4px, others by 8px
   const shrinkBy = category === 'neutralCamps' ? 4 : 8
-  const offset = shrinkBy / 2 // Offset to keep center in same position (half of shrink amount)
 
   // Only shrink icons that are NOT runes
   const shouldShrink = category !== undefined && category !== 'runes'
@@ -25,8 +24,8 @@ const buildAutoIcon = (folder: MapIconFolder, filename: string, preset: { id: st
   let size = meta?.size
   let width = meta?.width
   let height = meta?.height
-  let x = preset.x
-  let y = preset.y
+  const x = preset.x
+  const y = preset.y
 
   if (shouldShrink) {
     // Adjust size/width/height
@@ -39,9 +38,6 @@ const buildAutoIcon = (folder: MapIconFolder, filename: string, preset: { id: st
     if (height !== undefined) {
       height = Math.max(1, height - shrinkBy)
     }
-    // Adjust position to keep center in same place
-    x = preset.x + offset
-    y = preset.y + offset
   }
 
   return {
@@ -62,288 +58,288 @@ const AUTO_ICON_PRESETS: Record<AutoIconCategory, Icon[]> = {
     // Dire ancients/towers
     buildAutoIcon('runes', '60px-Ancient_mapicon_dota2_gameasset red.png', {
       id: 'auto-ancient-dire',
-      x: 721.46,
-      y: 169.09
+      x: 737.79,
+      y: 163.76
     }, 'buildings'),
     buildAutoIcon('map', 'Tower_45_mapicon_dota2_gameasse redt.png', {
       id: 'auto-tower-dire-t4-left',
-      x: 689.37,
-      y: 186.72
+      x: 710.70,
+      y: 178.05
     }, 'buildings'),
     buildAutoIcon('map', 'Tower_45_mapicon_dota2_gameasse redt.png', {
       id: 'auto-tower-dire-t4-right',
-      x: 712.68,
-      y: 202.49
+      x: 729.01,
+      y: 193.82
     }, 'buildings'),
     buildAutoIcon('map', 'Tower_45_mapicon_dota2_gameasse redt.png', {
       id: 'auto-tower-dire-t3-mid',
-      x: 561.00,
-      y: 319.00
+      x: 569.00,
+      y: 327.00
     }, 'buildings'),
     buildAutoIcon('map', 'Tower_45_mapicon_dota2_gameasse redt.png', {
       id: 'auto-tower-dire-t2-mid',
-      x: 646.32,
-      y: 242.91
+      x: 665.99,
+      y: 230.91
     }, 'buildings'),
     buildAutoIcon('map', 'Tower_45_mapicon_dota2_gameasse redt.png', {
       id: 'auto-tower-dire-t1-mid',
-      x: 462.00,
-      y: 393.00
+      x: 470.00,
+      y: 401.00
     }, 'buildings'),
     buildAutoIcon('map', 'Tower_90_mapicon_dota2_gameasset red.png', {
       id: 'auto-tower90-dire-1',
-      x: 610.41,
-      y: 149.32
+      x: 628.41,
+      y: 123.99
     }, 'buildings'),
     buildAutoIcon('map', 'Tower_90_mapicon_dota2_gameasset red.png', {
       id: 'auto-tower90-dire-2',
-      x: 434.00,
-      y: 130.00
+      x: 437.00,
+      y: 109.67
     }, 'buildings'),
     buildAutoIcon('map', 'Tower_90_mapicon_dota2_gameasset red.png', {
       id: 'auto-tower90-dire-3',
-      x: 177.00,
-      y: 135.86
+      x: 150.00,
+      y: 123.86
     }, 'buildings'),
     buildAutoIcon('map', 'Tower_90_mapicon_dota2_gameasset red.png', {
       id: 'auto-tower90-dire-4',
-      x: 754.00,
-      y: 279.00
+      x: 783.67,
+      y: 288.67
     }, 'buildings'),
     buildAutoIcon('map', 'Tower_90_mapicon_dota2_gameasset red.png', {
       id: 'auto-tower90-dire-5',
-      x: 754.68,
-      y: 405.54
+      x: 779.35,
+      y: 421.87
     }, 'buildings'),
     buildAutoIcon('map', 'Tower_90_mapicon_dota2_gameasset red.png', {
       id: 'auto-tower90-dire-6',
-      x: 747.77,
-      y: 534.46
+      x: 780.77,
+      y: 560.79
     }, 'buildings'),
     // Radiant ancients/towers
     buildAutoIcon('runes', '60px-Ancient_mapicon_dota2_gameasse greent.png', {
       id: 'auto-ancient-radiant',
-      x: 149.45,
-      y: 693.15
+      x: 122.45,
+      y: 732.82
     }, 'buildings'),
     buildAutoIcon('map', 'Tower_45_mapicon_dota2_gameasset green.png', {
       id: 'auto-tower-radiant-t4-left',
-      x: 153.62,
-      y: 665.57
+      x: 129.95,
+      y: 706.90
     }, 'buildings'),
     buildAutoIcon('map', 'Tower_45_mapicon_dota2_gameasset green.png', {
       id: 'auto-tower-radiant-t4-right',
-      x: 175.92,
-      y: 683.36
+      x: 147.25,
+      y: 724.69
     }, 'buildings'),
     buildAutoIcon('map', 'Tower_45_mapicon_dota2_gameasset green.png', {
       id: 'auto-tower-radiant-t3-mid',
-      x: 206.30,
-      y: 627.45
+      x: 187.63,
+      y: 657.12
     }, 'buildings'),
     buildAutoIcon('map', 'Tower_45_mapicon_dota2_gameasset green.png', {
       id: 'auto-tower-radiant-t2-mid',
-      x: 287.02,
-      y: 556.73
+      x: 258.35,
+      y: 581.40
     }, 'buildings'),
     buildAutoIcon('map', 'Tower_45_mapicon_dota2_gameasset green.png', {
       id: 'auto-tower-radiant-t1-mid',
-      x: 361.72,
-      y: 494.90
+      x: 354.72,
+      y: 509.57
     }, 'buildings'),
     buildAutoIcon('map', 'Tower_90_mapicon_dota2_gameasse greent.png', {
       id: 'auto-tower90-radiant-1',
-      x: 116.91,
-      y: 593.54
+      x: 86.58,
+      y: 624.87
     }, 'buildings'),
     buildAutoIcon('map', 'Tower_90_mapicon_dota2_gameasse greent.png', {
       id: 'auto-tower90-radiant-2',
-      x: 119.40,
-      y: 471.91
+      x: 92.40,
+      y: 484.91
     }, 'buildings'),
     buildAutoIcon('map', 'Tower_90_mapicon_dota2_gameasse greent.png', {
       id: 'auto-tower90-radiant-3',
-      x: 127.93,
-      y: 332.43
+      x: 104.26,
+      y: 345.43
     }, 'buildings'),
     buildAutoIcon('map', 'Tower_90_mapicon_dota2_gameasse greent.png', {
       id: 'auto-tower90-radiant-4',
-      x: 244.35,
-      y: 722.21
+      x: 229.02,
+      y: 766.88
     }, 'buildings'),
     buildAutoIcon('map', 'Tower_90_mapicon_dota2_gameasse greent.png', {
       id: 'auto-tower90-radiant-5',
-      x: 419.28,
-      y: 732.08
+      x: 412.28,
+      y: 773.41
     }, 'buildings'),
     buildAutoIcon('map', 'Tower_90_mapicon_dota2_gameasse greent.png', {
       id: 'auto-tower90-radiant-6',
-      x: 679.21,
-      y: 723.27
+      x: 697.21,
+      y: 774.60
     }, 'buildings')
   ],
   watchers: [
-    buildAutoIcon('map', 'Watcher_mapicon_dota2_gameasset.png', { id: 'auto-watcher-1', x: 484.80, y: 632.28 }, 'watchers'),
-    buildAutoIcon('map', 'Watcher_mapicon_dota2_gameasset.png', { id: 'auto-watcher-2', x: 759.06, y: 727.41 }, 'watchers'),
-    buildAutoIcon('map', 'Watcher_mapicon_dota2_gameasset.png', { id: 'auto-watcher-3', x: 822.18, y: 496.93 }, 'watchers'),
-    buildAutoIcon('map', 'Watcher_mapicon_dota2_gameasset.png', { id: 'auto-watcher-4', x: 468.74, y: 795.60 }, 'watchers'),
-    buildAutoIcon('map', 'Watcher_mapicon_dota2_gameasset.png', { id: 'auto-watcher-5', x: 261.21, y: 429.43 }, 'watchers'),
-    buildAutoIcon('map', 'Watcher_mapicon_dota2_gameasset.png', { id: 'auto-watcher-6', x: 47.21, y: 367.03 }, 'watchers'),
-    buildAutoIcon('map', 'Watcher_mapicon_dota2_gameasset.png', { id: 'auto-watcher-7', x: 566.95, y: 461.50 }, 'watchers'),
-    buildAutoIcon('map', 'Watcher_mapicon_dota2_gameasset.png', { id: 'auto-watcher-8', x: 356.73, y: 236.02 }, 'watchers'),
-    buildAutoIcon('map', 'Watcher_mapicon_dota2_gameasset.png', { id: 'auto-watcher-9', x: 402.41, y: 86.37 }, 'watchers'),
-    buildAutoIcon('map', 'Watcher_mapicon_dota2_gameasset.png', { id: 'auto-watcher-10', x: 98.79, y: 134.14 }, 'watchers')
+    buildAutoIcon('map', 'Watcher_mapicon_dota2_gameasset.png', { id: 'auto-watcher-1', x: 482.80, y: 663.61 }, 'watchers'),
+    buildAutoIcon('map', 'Watcher_mapicon_dota2_gameasset.png', { id: 'auto-watcher-2', x: 790.39, y: 795.41 }, 'watchers'),
+    buildAutoIcon('map', 'Watcher_mapicon_dota2_gameasset.png', { id: 'auto-watcher-3', x: 850.18, y: 529.93 }, 'watchers'),
+    buildAutoIcon('map', 'Watcher_mapicon_dota2_gameasset.png', { id: 'auto-watcher-4', x: 470.07, y: 848.60 }, 'watchers'),
+    buildAutoIcon('map', 'Watcher_mapicon_dota2_gameasset.png', { id: 'auto-watcher-5', x: 240.88, y: 439.10 }, 'watchers'),
+    buildAutoIcon('map', 'Watcher_mapicon_dota2_gameasset.png', { id: 'auto-watcher-6', x: 15.21, y: 390.03 }, 'watchers'),
+    buildAutoIcon('map', 'Watcher_mapicon_dota2_gameasset.png', { id: 'auto-watcher-7', x: 576.62, y: 476.17 }, 'watchers'),
+    buildAutoIcon('map', 'Watcher_mapicon_dota2_gameasset.png', { id: 'auto-watcher-8', x: 353.06, y: 232.35 }, 'watchers'),
+    buildAutoIcon('map', 'Watcher_mapicon_dota2_gameasset.png', { id: 'auto-watcher-9', x: 387.08, y: 52.70 }, 'watchers'),
+    buildAutoIcon('map', 'Watcher_mapicon_dota2_gameasset.png', { id: 'auto-watcher-10', x: 88.46, y: 85.47 }, 'watchers')
   ],
   structures: [
     buildAutoIcon('runes', 'Wisdom_Rune_mapicon_dota2_gameasset.png', {
       id: 'auto-wisdom-1',
-      x: 38.08,
-      y: 342.99
+      x: 14.41,
+      y: 370.99
     }, 'structures'),
     buildAutoIcon('runes', 'Wisdom_Rune_mapicon_dota2_gameasset.png', {
       id: 'auto-wisdom-2',
-      x: 848.37,
-      y: 486.08
+      x: 874.70,
+      y: 515.75
     }, 'structures'),
     buildAutoIcon('map', 'tormentor minimap icon.png', {
       id: 'auto-tormentor-1',
-      x: 55.94,
-      y: 99.92
+      x: 14.53,
+      y: 84.51
     }, 'structures'),
     buildAutoIcon('map', 'tormentor minimap icon.png', {
       id: 'auto-tormentor-2',
-      x: 811.37,
-      y: 712.40
+      x: 845.96,
+      y: 757.88
     }, 'structures'),
     buildAutoIcon('map', 'Warp_Gate_mapicon_dota2_gameasset.png', {
       id: 'auto-warp-1',
-      x: 745.73,
-      y: 775.05
+      x: 579.94,
+      y: 868.01
     }, 'structures'),
     buildAutoIcon('map', 'Warp_Gate_mapicon_dota2_gameasset.png', {
       id: 'auto-warp-2',
-      x: 116.09,
-      y: 45.65
+      x: 289.19,
+      y: -2.10
     }, 'structures'),
     buildAutoIcon('map', 'Lotus_Pool_mapicon_dota2_gameasset.png', {
       id: 'auto-lotus-1',
-      x: 58.49,
-      y: 206.38
+      x: 30.32,
+      y: 203.46
     }, 'structures'),
     buildAutoIcon('map', 'Lotus_Pool_mapicon_dota2_gameasset.png', {
       id: 'auto-lotus-2',
-      x: 807.26,
-      y: 628.46
+      x: 830.35,
+      y: 671.08
     }, 'structures')
   ],
   neutralCamps: [
     buildAutoIcon('map', 'Neutral_Camp_(medium)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-medium-1', x: 228.76, y: 21.63
+      id: 'auto-neutral-medium-1', x: 96.09, y: 12.30
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(small)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-small-1', x: 291.95, y: 71.40
+      id: 'auto-neutral-small-1', x: 185.95, y: -2.93
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(medium)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-medium-2', x: 473.36, y: 30.96
+      id: 'auto-neutral-medium-2', x: 449.62, y: -0.97
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(medium)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-medium-3', x: 549.32, y: 18.97
+      id: 'auto-neutral-medium-3', x: 543.32, y: 11.30
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(medium)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-medium-4', x: 497.07, y: 216.41
+      id: 'auto-neutral-medium-4', x: 512.74, y: 202.08
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(large)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-large-1', x: 491.74, y: 296.68
+      id: 'auto-neutral-large-1', x: 495.74, y: 302.35
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(large)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-large-2', x: 201.96, y: 234.68
+      id: 'auto-neutral-large-2', x: 157.63, y: 217.01
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(large)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-large-3', x: 23.33, y: 444.26
+      id: 'auto-neutral-large-3', x: -6.00, y: 463.26
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(large)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-large-4', x: 363.05, y: 578.76
+      id: 'auto-neutral-large-4', x: 360.38, y: 614.43
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(large)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-large-5', x: 668.11, y: 595.81
+      id: 'auto-neutral-large-5', x: 682.11, y: 624.81
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(large)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-large-6', x: 822.99, y: 418.68
+      id: 'auto-neutral-large-6', x: 851.99, y: 432.68
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(medium)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-medium-5', x: 311.76, y: 236.44
+      id: 'auto-neutral-medium-5', x: 292.43, y: 227.11
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(medium)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-medium-6', x: 599.12, y: 484.90
+      id: 'auto-neutral-medium-6', x: 609.79, y: 497.23
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(medium)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-medium-7', x: 650.65, y: 826.60
+      id: 'auto-neutral-medium-7', x: 791.32, y: 847.27
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(medium)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-medium-8', x: 423.09, y: 784.58
+      id: 'auto-neutral-medium-8', x: 378.76, y: 831.91
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(medium)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-medium-9', x: 330.12, y: 827.01
+      id: 'auto-neutral-medium-9', x: 305.79, y: 867.68
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(medium)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-medium-10', x: 340.10, y: 648.72
+      id: 'auto-neutral-medium-10', x: 329.10, y: 681.05
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(medium)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-medium-11', x: 443.52, y: 672.23
+      id: 'auto-neutral-medium-11', x: 439.19, y: 709.56
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(medium)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-medium-12', x: 235.52, y: 370.07
+      id: 'auto-neutral-medium-12', x: 221.19, y: 364.07
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(medium)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-medium-13', x: 394.31, y: 180.55
+      id: 'auto-neutral-medium-13', x: 389.98, y: 164.55
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(small)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-small-2', x: 245.14, y: 187.03
+      id: 'auto-neutral-small-2', x: 224.14, y: 157.70
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(small)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-small-3', x: 846.95, y: 355.01
+      id: 'auto-neutral-small-3', x: 874.28, y: 340.68
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(small)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-small-4', x: 571.34, y: 827.14
+      id: 'auto-neutral-small-4', x: 668.67, y: 869.47
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(small)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-small-5', x: 24.65, y: 517.13
+      id: 'auto-neutral-small-5', x: 10.32, y: 557.80
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(ancient)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-ancient-1', x: 177.64, y: 443.54
+      id: 'auto-neutral-ancient-1', x: 158.31, y: 444.21
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(small)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-small-6', x: 637.65, y: 671.34
+      id: 'auto-neutral-small-6', x: 648.32, y: 707.01
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(medium)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-medium-14', x: 529.10, y: 609.82
+      id: 'auto-neutral-medium-14', x: 541.43, y: 645.49
     }, 'neutralCamps'),
     buildAutoIcon('map', 'Neutral_Camp_(ancient)_mapicon_dota2_gameasset.png', {
-      id: 'auto-neutral-ancient-2', x: 643.81, y: 420.41
+      id: 'auto-neutral-ancient-2', x: 654.48, y: 426.08
     }, 'neutralCamps')
   ],
   runes: [
     // Water Runes
     buildAutoIcon('runes', 'Water_Rune_mapicon_dota2_gameasset.png', {
       id: 'auto-water-1',
-      x: 347.36,
-      y: 375.24
+      x: 327.36,
+      y: 361.91
     }, 'runes'),
     buildAutoIcon('runes', 'Water_Rune_mapicon_dota2_gameasset.png', {
       id: 'auto-water-2',
-      x: 500.27,
-      y: 485.09
+      x: 498.60,
+      y: 495.09
     }, 'runes'),
     // Bounty Runes
     buildAutoIcon('runes', 'Bounty_Rune_mapicon_dota2_gameasset.png', {
       id: 'auto-bounty-1',
-      x: 392.23,
-      y: 196.48
+      x: 387.23,
+      y: 193.15
     }, 'runes'),
     buildAutoIcon('runes', 'Bounty_Rune_mapicon_dota2_gameasset.png', {
       id: 'auto-bounty-2',
-      x: 450.67,
-      y: 656.09
+      x: 447.34,
+      y: 671.09
     }, 'runes')
   ]
 }

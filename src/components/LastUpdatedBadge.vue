@@ -1,6 +1,6 @@
 <template>
     <div class="last-updated" aria-label="Last updated timestamp">
-        Last updated: September 22, 2026
+        Last updated: December 7, 2026
     </div>
 </template>
 

@@ -288,14 +288,18 @@ const handleResize = () => {
 const loadMapImage = () => {
     const mapPath = store.useSimpleMap
         ? '/images/Gamemap_7.39_simplemap_dota2_gameasset.png'
-        : '/images/Gamemap_7.41_minimap_dota2_gameasset.png'
+        : '/images/Gamemap_7.42_minimap_dota2_gameasset.png'
 
     mapLoaded.value = false
     const mapImg = new Image()
     mapImg.src = mapPath
     mapImg.onload = () => {
         mapImage.value = mapImg
-        originalMapSize.value = { width: mapImg.width, height: mapImg.height }
+        // The detailed asset includes a border; keep the playable map on the
+        // existing 900 × 900 drawing coordinate system.
+        originalMapSize.value = store.useSimpleMap
+            ? { width: mapImg.width, height: mapImg.height }
+            : { width: 900, height: 900 }
         updateStageSize()
         mapLoaded.value = true
     }
@@ -785,6 +789,7 @@ const stageConfig = computed(() => ({
 // Map image config
 const mapImageConfig = computed(() => ({
     image: mapImage.value,
+    crop: store.useSimpleMap ? undefined : { x: 61, y: 61, width: 902, height: 902 },
     x: 0,
     y: 0,
     width: stageWidth.value,
@@ -861,18 +866,18 @@ defineExpose({
                 <!-- Konva Image component requires the image element, not just a path -->
                 <v-image v-if="mapImage" :config="mapImageConfig" />
 
-                <!-- Render fixed icons: buildings, structures, camps, watchers (not movable) -->
+                <!-- Temporarily allow positioning toggleable icons. -->
                 <v-image v-for="icon in fixedIcons" :key="icon.id" :config="{
                     image: getIconImage(icon.image),
                     x: icon.x * currentScale,
                     y: icon.y * currentScale,
                     width: (icon.width ?? icon.size ?? ICON_BASE_SIZE) * currentScale,
                     height: (icon.height ?? icon.size ?? ICON_BASE_SIZE) * currentScale,
-                    draggable: false,
-                    listening: false,
+                    draggable: !store.lockIcons,
+                    listening: !store.lockIcons,
                     name: 'hero-icon',
                     opacity: icon.image.includes('Neutral_Camp') ? 0.8 : 1,
-                }" />
+                }" @dragstart="handleIconDragStart" @dragend="createDragEndHandler(icon.id, $event)" />
 
                 <!-- Render rune icons (movable) -->
                 <v-image v-for="icon in runeIcons" :key="icon.id" :config="{
